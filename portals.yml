@@ -219,147 +219,40 @@
 #     - "Australia"
 
 location_filter:
+  # Raphaël (2026-12-10) : Canada uniquement, région de Montréal en priorité.
   always_allow:
-    - "United States"
-    - "USA"
     - "Canada"
-    - "Australia"
-    - "France"
-    - "Germany"
-    - "United Kingdom"
-    - "Spain"
-    - "Italy"
-    - "Netherlands"
-    - "Belgium"
-    - "Switzerland"
-    - "Ireland"
-    - "Sweden"
-    - "Norway"
-    - "Denmark"
-    - "Finland"
-    - "Austria"
-    - "Portugal"
-    - "Poland"
-    - "Czech Republic"
-    - "Luxembourg"
+    - "CAN"
+    - "QC"
+    - "Quebec"
   allow:
-    - "United States"
-    - "USA"
     - "Canada"
-    - "Australia"
-    - "France"
-    - "Germany"
-    - "United Kingdom"
-    - "Spain"
-    - "Italy"
-    - "Netherlands"
-    - "Belgium"
-    - "Switzerland"
-    - "Ireland"
-    - "Sweden"
-    - "Norway"
-    - "Denmark"
-    - "Finland"
-    - "Austria"
-    - "Portugal"
-    - "Poland"
-    - "Czech Republic"
-    - "Luxembourg"
+    - "CAN"
+    - "QC"
+    - "Quebec"
+    - "Québec"
+    - "Ontario"
     - "Montréal"
     - "Montreal"
+    - "Mirabel"
+    - "Longueuil"
+    - "Saint-Laurent"
+    - "St-Laurent"
+    - "Dorval"
+    - "Pointe-Claire"
+    - "Saint-Hubert"
+    - "Laval"
+    - "Boucherville"
+    - "Bromont"
+    - "Saint-Eustache"
+    - "Mississauga"
     - "Toronto"
+    - "Ottawa"
+    - "Halifax"
+    - "Winnipeg"
     - "Vancouver"
-    - "Québec"
-    - "Toulouse"
-    - "Paris"
-    - "Bordeaux"
-    - "Munich"
-    - "Hamburg"
-    - "Bremen"
-    - "Madrid"
-    - "Seville"
-    - "Getafe"
-    - "London"
-    - "Bristol"
-    - "Amsterdam"
-    - "Noordwijk"
-    - "Darmstadt"
-    - "Sydney"
-    - "Melbourne"
-    - "Brisbane"
-    - "Adelaide"
-
-# -- Country-eligibility filter (optional, opt-in, #2093) --
-# location_filter only reads the ATS provider's STRUCTURED location field
-# (e.g. "Remote"). Many US companies tag every remote requisition "Remote"
-# regardless of which countries are actually eligible — the real
-# restriction ("US-based candidates only" vs. "US or Canada eligible")
-# often lives only in the job description BODY TEXT. This filter reads that
-# text (same field content_filter reads) and cross-references it against
-# your own country from `location.country` above.
-#
-# Semantics (case-insensitive substring), same "don't penalize missing
-# data" discipline as location_filter:
-#   - Your location.country is "United States" → filter no-ops entirely
-#     (a "US only" restriction can never exclude a US-based candidate)
-#   - No description text available → pass
-#   - No `exclusionary` phrase matched → pass (ambiguous stays ambiguous)
-#   - `exclusionary` phrase matched but an `inclusive` phrase is also
-#     present, or your own country is separately named in the text → pass
-#   - `exclusionary` phrase matched, no `inclusive` phrase, your country
-#     not named → rejected, counted in scan-runs.tsv's
-#     filtered_country_eligibility column
-#
-# If this entire block is absent, behavior is unchanged (no country
-# filtering — same as before this feature existed).
-
-# country_eligibility_filter:
-#   exclusionary:
-#     - "must be located in the united states"
-#     - "us-based candidates only"
-#     - "authorized to work in the us without sponsorship"
-#   inclusive:
-#     - "united states or canada"
-#     - "north america"
-#     - "canada eligible"
-
-# -- Salary filter (optional) --
-# Filter scanned jobs by annual compensation range. Applied AFTER location
-# filter, BEFORE dedup. Only applies when structured salary data exists.
-#
-# Semantics:
-#   - min/max are annual compensation filters (use annualized values)
-#   - max: 0 means "no upper limit"
-#   - If no salary data exists on a job, it passes (conservative behavior)
-#   - If both currencies are known and differ, the job is rejected by the salary filter
-#   - Partial ranges (min only or max only) work correctly
-#   - If this entire block is absent, salary is not filtered (default behavior)
-#
-# Example: target roles paying at least $100k, no upper limit
-# salary_filter:
-#   min: 100000
-#   max: 0
-#   currency: "USD"
-
-# Read-only portal housekeeping: `node stats.mjs --prune --summary`.
-# Uses exact-lowercase company names, scan history and recent health evidence.
-# First health observation is a lower bound, not the date config was added.
-# No configuration is removed automatically; review filters/names before pruning.
-# portal_prune_quiet_days: 30
-# Failure suggestions use portal_health_threshold (default 3).
-
-# -- Posting-age filter (optional) --
-# Opt-in freshness gate. Skips offers whose posting date (postedAt, supplied by
-# the provider) is older than N days. Offers from providers that expose no date
-# are never skipped — same "don't penalize missing data" rule as location_filter.
-# Absent, 0, or non-positive → disabled (all ages pass).
-# This applies to every source, including an employer's own ATS board.
-# An old posting date does not prove a role is closed: evergreen roles may
-# remain open for months. Increase the window or disable this filter to include
-# them, then verify the specific posting before applying. There is currently
-# no per-source exemption; disabling this filter affects all sources.
-#
-max_posting_age_days: 45
+    - "Calgary"
+max_posting_age_days: 90
 #
 # Need an ABSOLUTE date window instead (e.g. "only postings from the 17th to
 # the 20th") rather than a relative "N days old" cutoff? Use the CLI flags
