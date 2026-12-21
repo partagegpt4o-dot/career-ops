@@ -948,4 +948,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://ag.wd3.myworkdayjobs.com/Airbus/job/Ottawa/XMLNAME--VIE-2027--Business-Development-Support---Airbus-Canada--H-F-_JR10454804 | Airbus | “VIE 2027- Business Development Support – Airbus Canada (H/F) | Ottawa · Mirabel | posted: 2026-12-11
 - [ ] https://ag.wd3.myworkdayjobs.com/Airbus/job/Mirabel/Spcialiste-digital-cycle-de-vie-produit---Digital-product-lifecycle-specialist_JR10460211 | Airbus | Spécialiste digital cycle de vie produit / Digital product lifecycle specialist | Mirabel | posted: 2026-12-08
 
+- [ ] https://careers.geaerospace.com/global/en/job/R5044222/Stagiaire-Informatique | GE Aerospace | Stagiaire Informatique | Bromont, Quebec, Canada | posted: 2026-12-16
+
 ## Processed
